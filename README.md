@@ -15,7 +15,7 @@ CINEMORA is a desktop-first video-editing application. The repository remains **
 - Keyframe storage and linear interpolation for transform/opacity preview, with add/update, previous/next navigation, per-keyframe easing, and deletion.
 - Basic CSS preview filters and functional preview-grade exposure, contrast, saturation, and temperature controls in the inspector.
 - Keyboard shortcuts: Space to play/pause, Delete to remove selected clip, Ctrl/Cmd+Z to undo, and S to split.
-- Local project library backed by IndexedDB, including imported media blobs so source files remain available after reopening the project.
+- Local project library backed by IndexedDB, including imported media blobs so source files remain available after reopening the project; editor changes are automatically saved locally after a short idle period.
 - Audio waveform previews generated from decoded source audio.
 - Browser-based WebM export that composites active video/image/title layers, applies preview-grade filters and mixes clip audio in real time. This is an initial renderer, not an FFmpeg mastering pipeline.
 - Audio waveform display, source-aware left/right trimming, ripple delete, and editable keyframe navigation with per-keyframe easing (linear, ease-in, ease-out, ease-in-out). Keyframes cover transform, opacity, speed, and preview color parameters.
@@ -58,7 +58,7 @@ These features are not yet production implementations; they require dedicated me
 - Export audio chain with a dynamics compressor and 3-band low/mid/high EQ; denoise, de-esser, automatic ducking, and real-time monitoring remain planned. The export limiter ceiling is adjustable in the master audio panel.
 - Live luma waveform, RGB parade histogram, and vectorscope are sampled from the current preview source frame. Color wheel UI values remain metadata; curves, HSL qualifiers, LUTs, Log/HDR color management, ACES, and DaVinci Wide Gamut workflows remain planned.
 - Proxy profile metadata and multicam angle-selection helper are present; proxy transcoding, multicam synchronization/switching UI, nested sequences, compound clips, and roll/slip/slide trimming remain planned.
-- Durable project packages with relinkable media, autosave, recovery, and media cache.
+- Portable project packages with relinkable media and managed media cache.
 
 The current browser preview is a foundation, not a finished professional NLE. Advanced processing must be implemented and validated before being advertised as available.
 
