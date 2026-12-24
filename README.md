@@ -9,7 +9,7 @@ CINEMORA is a desktop-first video-editing application. The repository remains **
 - Import video, audio, and image files; drag media from the library to tracks.
 - Multiple video, audio, and title tracks.
 - Timeline zoom, draggable playhead scrubbing, clip selection, moving, edge trimming with source in/out offsets, split-at-playhead, undo/redo snapshots, and optional ripple delete.
-- Timeline playback clock and synchronized preview playback for multiple overlapping video/image layers and multiple simultaneous title layers.
+- Timeline playback clock and synchronized preview playback for multiple overlapping video/image layers, simultaneous audio clips with per-clip volume/fades/speed, and multiple title layers.
 - Basic clip transform, opacity, playback speed, audio volume, and per-clip audio fade-in/fade-out controls.
 - Title clips with 20 font-family choices, size, color, and simple entrance animations.
 - Keyframe storage and linear interpolation for transform/opacity preview, with add/update, previous/next navigation, per-keyframe easing, and deletion.
