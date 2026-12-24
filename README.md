@@ -52,9 +52,9 @@ These features are not yet production implementations; they require dedicated me
 - Optical-flow frame interpolation (not implemented; frame blending is not a substitute) and speed ramps.
 - Transform smoothing primitive is present; visual feature tracking, perspective-aware stabilization, and crop/warp controls remain planned.
 - Full keyframe graph editor with Bézier/easing curves.
-- Basic reusable mask feathering and transform-smoothing primitives are present in the processing module; interactive mask drawing, AI rotoscoping, object segmentation, and frame-by-frame refinement remain planned.
+- Mask feathering and transform-smoothing primitives are present in the processing module; interactive mask drawing, feather controls, AI rotoscoping, object segmentation, and frame-by-frame refinement remain planned.
 - Motion tracking and planar tracking.
-- Configurable RGB chroma key in the clip inspector (key color, tolerance, edge softness, spill suppression) applied in the first-pass WebM export; advanced matte cleanup remains planned.
+- Centered hard-edged rectangle and ellipse masks in preview and export; feathered/animated masks remain planned. Configurable RGB chroma key in the clip inspector (key color, tolerance, edge softness, spill suppression) applied in the first-pass WebM export; advanced matte cleanup remains planned.
 - Export audio chain with a dynamics compressor and 3-band low/mid/high EQ; denoise, de-esser, automatic ducking, and real-time monitoring remain planned. The export limiter ceiling is adjustable in the master audio panel.
 - Live luma waveform, RGB parade histogram, and vectorscope are sampled from the current preview source frame. Color wheel UI values remain metadata; curves, HSL qualifiers, LUTs, Log/HDR color management, ACES, and DaVinci Wide Gamut workflows remain planned.
 - Proxy profile metadata and multicam angle-selection helper are present; proxy transcoding, multicam synchronization/switching UI, nested sequences, compound clips, and roll/slip/slide trimming remain planned.
