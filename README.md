@@ -56,7 +56,7 @@ These features are not yet production implementations; they require dedicated me
 - Motion tracking and planar tracking.
 - Centered hard-edged rectangle and ellipse masks in preview and export; feathered/animated masks remain planned. Configurable RGB chroma key in the clip inspector (key color, tolerance, edge softness, spill suppression) applied in the first-pass WebM export; advanced matte cleanup remains planned.
 - Export audio chain with a dynamics compressor and 3-band low/mid/high EQ; denoise, de-esser, automatic ducking, and real-time monitoring remain planned. The export limiter ceiling is adjustable in the master audio panel.
-- Live luma waveform, RGB parade histogram, and vectorscope are sampled from the current preview source frame. Color wheel UI values remain metadata; curves, HSL qualifiers, LUTs, Log/HDR color management, ACES, and DaVinci Wide Gamut workflows remain planned.
+- Live luma waveform, RGB parade histogram, and vectorscope are sampled from the current preview source frame. Lift/Gamma/Gain color wheels apply per-channel shadow, midtone, and highlight grading during WebM export; live preview grading is still being integrated. Curves, HSL qualifiers, LUTs, Log/HDR color management, ACES, and DaVinci Wide Gamut workflows remain planned.
 - Proxy profile metadata and multicam angle-selection helper are present; proxy transcoding, multicam synchronization/switching UI, nested sequences, compound clips, and roll/slip/slide trimming remain planned.
 - Portable project packages with relinkable media and managed media cache.
 
