@@ -17,7 +17,7 @@ CINEMORA is a desktop-first video-editing application. The repository remains **
 - Keyboard shortcuts: Space to play/pause, Delete to remove selected clip, Ctrl/Cmd+Z to undo, and S to split.
 - Local project library backed by IndexedDB, including imported media blobs so source files remain available after reopening the project; editor changes are automatically saved locally after a short idle period.
 - Audio waveform previews generated from decoded source audio.
-- Browser-based WebM export that composites active video/image/title layers, applies preview-grade filters and mixes clip audio in real time. This is an initial renderer, not an FFmpeg mastering pipeline.
+- Browser-based WebM export that composites active video/image/title layers, applies preview-grade filters and color wheels, and mixes clip audio with EQ, compression and limiting. Selectable video bitrate presets (4–32 Mbps) control output quality; output remains 1080p30 WebM, not an FFmpeg mastering pipeline.
 - Audio waveform display, source-aware left/right trimming, ripple delete, and editable keyframe navigation with per-keyframe easing (linear, ease-in, ease-out, ease-in-out). Keyframes cover transform, opacity, speed, and preview color parameters.
 
 ## Run in a browser
