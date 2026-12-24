@@ -12,7 +12,7 @@ export default function App(){
  const picker=useRef(null),videoRef=useRef(null),audioRef=useRef(null),raf=useRef(0),last=useRef(0),scrollRef=useRef(null);
  const clips=tracks.flatMap(t=>t.clips),active=clips.find(c=>c.id===selected),atPlay=clips.filter(c=>playhead>=c.start&&playhead<c.start+c.duration),videoClip=[...atPlay].reverse().find(c=>c.kind==='video'||c.kind==='image'),audioClip=[...atPlay].reverse().find(c=>c.kind==='audio'),textClip=[...atPlay].reverse().find(c=>c.kind==='text'),duration=Math.max(30,...clips.map(c=>c.start+c.duration+3)),scale=48*zoom;
  const commit=fn=>{setHistory(h=>[...h.slice(-39),{tracks}]);setFuture([]);setTracks(fn)};
- const edit=(id,fn)=>commit(ts=>ts.map(t=>({...t,clips:t.clips.map(c=>c.id===id?fn(c):c)})));
+ const edit=(id,fn)=>setTracks(ts=>ts.map(t=>({...t,clips:t.clips.map(c=>c.id===id?fn(c):c)})));
  const importMedia=list=>setAssets(old=>old.concat(Array.from(list).map(f=>({id:uid(),name:f.name,url:URL.createObjectURL(f),kind:f.type.startsWith('video')?'video':f.type.startsWith('audio')?'audio':'image',size:f.size,file:f}))));
  const add=(a,track='v1',at=playhead)=>{let c={id:uid(),assetId:a.id,name:a.name,url:a.url,kind:a.kind,start:at,duration:a.kind==='audio'?12:Math.max(3,a.file?.duration||8),speed:1,volume:1,opacity:100,scale:100,x:0,y:0,rotation:0,filter:'none',keyframes:[],transition:'none'};commit(ts=>ts.map(t=>t.id===track?{...t,clips:[...t.clips,c]}:t));setSelected(c.id)};
  const addTitle=()=>{let c={id:uid(),name:'Title',kind:'text',text:'Your title',font:fonts[0],fontSize:58,color:'#ffffff',animation:'fade',start:playhead,duration:5,speed:1,opacity:100,scale:100,x:0,y:0,rotation:0,keyframes:[]};commit(ts=>ts.map(t=>t.id==='t1'?{...t,clips:[...t.clips,c]}:t));setSelected(c.id)};
