@@ -41,7 +41,10 @@
           "English",
           "Russian"
         ],
-        "startMenuFolder": "CINEMORA Studio"
+        "startMenuFolder": "CINEMORA Studio",
+        "installerHooks": "nsis/hooks.nsh",
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico"
       }
     },
     "icon": [
