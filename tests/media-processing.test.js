@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chromaKeyRGBA, featherMask, smoothTransform, analyzeLuma, proxyProfile, nearestMulticamAngle } from '../src/engine/media-processing.js';
+import { chromaKeyRGBA, featherMask, smoothTransform, analyzeLuma, proxyProfile, nearestMulticamAngle, applyColorWheelsRGBA } from '../src/engine/media-processing.js';
 
 test('chroma key removes matching color and preserves distant pixels',()=>{
   const input=new Uint8ClampedArray([0,255,0,255, 255,0,0,255]);
@@ -32,4 +32,17 @@ test('proxy profile preserves aspect ratio within 1280px',()=>{
 });
 test('multicam helper chooses nearest synchronized angle',()=>{
   assert.equal(nearestMulticamAngle([{syncOffset:0},{syncOffset:9}],8),1);
+});
+
+test('neutral color wheels preserve source pixels',()=>{
+  const input=new Uint8ClampedArray([80,120,160,255]);
+  const out=applyColorWheelsRGBA(input);
+  assert.deepEqual([...out],[80,120,160,255]);
+});
+test('lift color wheel changes shadows without mutating input',()=>{
+  const input=new Uint8ClampedArray([24,24,24,255]);
+  const out=applyColorWheelsRGBA(input,{lift:'#ff8080'});
+  assert.ok(out[0]>input[0]);
+  assert.equal(out[3],255);
+  assert.equal(input[0],24);
 });
