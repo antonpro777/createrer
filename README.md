@@ -17,7 +17,8 @@ CINEMORA is a desktop-first video-editing application. The repository remains **
 - Keyboard shortcuts: Space to play/pause, Delete to remove selected clip, Ctrl/Cmd+Z to undo, and S to split.
 - Local project library backed by IndexedDB, including imported media blobs so source files remain available after reopening the project.
 - Audio waveform previews generated from decoded source audio.
-- Browser-based WebM export that composites active video/image/title layers and mixes audio tracks in real time. This is an initial renderer, not an FFmpeg mastering pipeline.
+- Browser-based WebM export that composites active video/image/title layers, applies preview-grade filters and mixes clip audio in real time. This is an initial renderer, not an FFmpeg mastering pipeline.
+- Audio waveform display, source-aware left/right trimming, ripple delete, and eased keyframe interpolation including speed values.
 
 ## Run in a browser
 
@@ -35,7 +36,7 @@ npm install
 npm run desktop:dev
 ```
 
-Build Windows installer packages:
+Build Windows installer packages (generates the CINEMORA icon set, then creates NSIS and MSI packages):
 
 ```bash
 npm run desktop:build
@@ -60,3 +61,12 @@ These features are not yet production implementations; they require dedicated me
 - Durable project packages with relinkable media, autosave, recovery, and media cache.
 
 The current browser preview is a foundation, not a finished professional NLE. Advanced processing must be implemented and validated before being advertised as available.
+
+## Windows installer behavior
+
+- The NSIS setup wizard allows the user to choose the destination folder and whether to install for the current user or all users.
+- A CINEMORA desktop shortcut is created after installation and removed during uninstall.
+- The setup and installed application use the generated CINEMORA icon.
+- Installer language resources include English and Russian.
+
+The current CI job uploads installer artifacts when the Windows build succeeds. The app is not yet code-signed, so Windows may show the normal publisher warning for unsigned builds.
