@@ -21,12 +21,28 @@
         "resizable": true
       }
     ],
-    "security": { "csp": null }
+    "security": {
+      "csp": null
+    }
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis", "msi"],
+    "targets": [
+      "nsis",
+      "msi"
+    ],
     "shortDescription": "Professional video editing studio",
-    "category": "Video"
+    "category": "Video",
+    "windows": {
+      "nsis": {
+        "installMode": "both",
+        "displayLanguageSelector": false,
+        "languages": [
+          "English",
+          "Russian"
+        ],
+        "startMenuFolder": "CINEMORA Studio"
+      }
+    }
   }
 }
