@@ -10,10 +10,10 @@ CINEMORA is a desktop-first video-editing application. The repository remains **
 - Multiple video, audio, and title tracks.
 - Timeline zoom, draggable playhead scrubbing, clip selection, moving, edge trimming with source in/out offsets, split-at-playhead, undo/redo snapshots, and optional ripple delete.
 - Timeline playback clock and preview playback for the active video clip.
-- Basic clip transform, opacity, playback speed, and audio volume controls.
+- Basic clip transform, opacity, playback speed, audio volume, and per-clip audio fade-in/fade-out controls.
 - Title clips with 20 font-family choices, size, color, and simple entrance animations.
 - Keyframe storage and linear interpolation for transform/opacity preview.
-- Basic CSS preview filters and an inspector organized into Properties, Effects, and Color.
+- Basic CSS preview filters and functional preview-grade exposure, contrast, saturation, and temperature controls in the inspector.
 - Keyboard shortcuts: Space to play/pause, Delete to remove selected clip, Ctrl/Cmd+Z to undo, and S to split.
 - Local project library backed by IndexedDB, including imported media blobs so source files remain available after reopening the project.
 - Audio waveform previews generated from decoded source audio.
