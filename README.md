@@ -8,14 +8,16 @@ CINEMORA is a desktop-first video-editing application. The repository remains **
 - Project creation screen and dark studio interface.
 - Import video, audio, and image files; drag media from the library to tracks.
 - Multiple video, audio, and title tracks.
-- Timeline zoom, playhead scrubbing, clip selection, moving, edge trimming, and split-at-playhead.
+- Timeline zoom, draggable playhead scrubbing, clip selection, moving, edge trimming with source in/out offsets, split-at-playhead, undo/redo snapshots, and optional ripple delete.
 - Timeline playback clock and preview playback for the active video clip.
 - Basic clip transform, opacity, playback speed, and audio volume controls.
 - Title clips with 20 font-family choices, size, color, and simple entrance animations.
 - Keyframe storage and linear interpolation for transform/opacity preview.
 - Basic CSS preview filters and an inspector organized into Properties, Effects, and Color.
 - Keyboard shortcuts: Space to play/pause, Delete to remove selected clip, Ctrl/Cmd+Z to undo, and S to split.
-- Local browser save for timeline metadata (media files must currently be re-imported after a reload).
+- Local project library backed by IndexedDB, including imported media blobs so source files remain available after reopening the project.
+- Audio waveform previews generated from decoded source audio.
+- Browser-based WebM export that composites active video/image/title layers and mixes audio tracks in real time. This is an initial renderer, not an FFmpeg mastering pipeline.
 
 ## Run in a browser
 
@@ -45,7 +47,7 @@ The GitHub Actions workflow is configured to build the web editor and package Wi
 
 These features are not yet production implementations; they require dedicated media-processing pipelines and UI integration:
 
-- FFmpeg-based export, codecs, render queue, presets, and hardware encoding.
+- FFmpeg-based export, additional codecs, render queue, presets, and hardware encoding (the current WebM renderer is a browser-based first pass).
 - Optical-flow frame interpolation and speed ramps.
 - Perspective-aware stabilization with crop/warp controls.
 - Full keyframe graph editor with Bézier/easing curves.
