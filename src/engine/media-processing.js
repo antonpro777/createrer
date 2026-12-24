@@ -33,3 +33,15 @@ export function proxyProfile(width,height){
 export function nearestMulticamAngle(angles,time){
   return angles.map((angle,index)=>({angle,index,delta:Math.abs((angle.syncOffset||0)-time)})).sort((a,b)=>a.delta-b.delta)[0]?.index??0;
 }
+
+export function applyColorWheelsRGBA(data,{lift='#808080',gamma='#808080',gain='#808080'}={}) {
+  const out=new Uint8ClampedArray(data);
+  const parse=color=>[1,3,5].map(i=>(parseInt((color||'#808080').slice(i,i+2),16)-128)/127);
+  const l=parse(lift),m=parse(gamma),h=parse(gain);
+  for(let i=0;i<out.length;i+=4){
+    const y=(.2126*out[i]+.7152*out[i+1]+.0722*out[i+2])/255;
+    const shadows=(1-y)*(1-y),midtones=4*y*(1-y),highlights=y*y;
+    for(let c=0;c<3;c++)out[i+c]=Math.max(0,Math.min(255,Math.round(out[i+c]+255*(l[c]*.22*shadows+m[c]*.18*midtones+h[c]*.22*highlights))));
+  }
+  return out;
+}
