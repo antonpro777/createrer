@@ -12,7 +12,7 @@ CINEMORA is a desktop-first video-editing application. The repository remains **
 - Timeline playback clock and preview playback for the active video clip.
 - Basic clip transform, opacity, playback speed, audio volume, and per-clip audio fade-in/fade-out controls.
 - Title clips with 20 font-family choices, size, color, and simple entrance animations.
-- Keyframe storage and linear interpolation for transform/opacity preview.
+- Keyframe storage and linear interpolation for transform/opacity preview, with add/update, previous/next navigation, per-keyframe easing, and deletion.
 - Basic CSS preview filters and functional preview-grade exposure, contrast, saturation, and temperature controls in the inspector.
 - Keyboard shortcuts: Space to play/pause, Delete to remove selected clip, Ctrl/Cmd+Z to undo, and S to split.
 - Local project library backed by IndexedDB, including imported media blobs so source files remain available after reopening the project.
@@ -56,7 +56,7 @@ These features are not yet production implementations; they require dedicated me
 - Motion tracking and planar tracking.
 - Configurable RGB chroma key in the clip inspector (key color, tolerance, edge softness, spill suppression) applied in the first-pass WebM export; advanced matte cleanup remains planned.
 - Export audio chain with a dynamics compressor and 3-band low/mid/high EQ; limiter, denoise, de-esser, automatic ducking, and real-time monitoring remain planned.
-- Color wheel UI metadata and scope-layout previews are present; measured waveform/RGB parade/vectorscope analysis, curves, HSL qualifiers, LUTs, Log/HDR color management, ACES, and DaVinci Wide Gamut workflows remain planned.
+- Live luma waveform, RGB parade histogram, and vectorscope are sampled from the current preview source frame. Color wheel UI values remain metadata; curves, HSL qualifiers, LUTs, Log/HDR color management, ACES, and DaVinci Wide Gamut workflows remain planned.
 - Proxy profile metadata and multicam angle-selection helper are present; proxy transcoding, multicam synchronization/switching UI, nested sequences, compound clips, and roll/slip/slide trimming remain planned.
 - Durable project packages with relinkable media, autosave, recovery, and media cache.
 
