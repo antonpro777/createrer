@@ -36,15 +36,16 @@
     "windows": {
       "nsis": {
         "installMode": "both",
-        "displayLanguageSelector": false,
+        "displayLanguageSelector": true,
         "languages": [
           "English",
           "Russian"
         ],
         "startMenuFolder": "CINEMORA Studio",
-        "installerHooks": "nsis/hooks.nsh",
         "installerIcon": "icons/icon.ico",
-        "uninstallerIcon": "icons/icon.ico"
+        "uninstallerIcon": "icons/icon.ico",
+        "headerImage": "icons/installer-header.bmp",
+        "sidebarImage": "icons/installer-sidebar.bmp"
       }
     },
     "icon": [
