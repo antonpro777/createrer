@@ -48,16 +48,16 @@ The GitHub Actions workflow is configured to build the web editor and package Wi
 
 These features are not yet production implementations; they require dedicated media-processing pipelines and UI integration:
 
-- FFmpeg-based export, additional codecs, render queue, presets, and hardware encoding (the current WebM renderer is a browser-based first pass).
-- Optical-flow frame interpolation and speed ramps.
-- Perspective-aware stabilization with crop/warp controls.
+- Native FFmpeg rendering, additional codecs, render queue, presets, and hardware encoding (the current WebM renderer is a browser-based first pass).
+- Optical-flow frame interpolation (not implemented; frame blending is not a substitute) and speed ramps.
+- Transform smoothing primitive is present; visual feature tracking, perspective-aware stabilization, and crop/warp controls remain planned.
 - Full keyframe graph editor with Bézier/easing curves.
-- AI-assisted rotoscoping, masks, and frame-by-frame refinement.
+- Basic reusable mask feathering and transform-smoothing primitives are present in the processing module; interactive mask drawing, AI rotoscoping, object segmentation, and frame-by-frame refinement remain planned.
 - Motion tracking and planar tracking.
-- Chroma key with spill suppression and edge refinement.
-- Sub-frame audio editing, waveform display, compressor, EQ, limiter, denoise, de-esser, and automatic ducking.
-- Color wheels, curves, HSL qualifiers, scopes (waveform, RGB parade, vectorscope), LUTs, Log/HDR color management, ACES, and DaVinci Wide Gamut workflows.
-- Nested sequences, compound clips, ripple/roll/slip/slide trimming, proxy workflows, and multicam editing.
+- Configurable RGB chroma key in the clip inspector (key color, tolerance, edge softness, spill suppression) applied in the first-pass WebM export; advanced matte cleanup remains planned.
+- Export audio chain with a dynamics compressor and 3-band low/mid/high EQ; limiter, denoise, de-esser, automatic ducking, and real-time monitoring remain planned.
+- Color wheel UI metadata and scope-layout previews are present; measured waveform/RGB parade/vectorscope analysis, curves, HSL qualifiers, LUTs, Log/HDR color management, ACES, and DaVinci Wide Gamut workflows remain planned.
+- Proxy profile metadata and multicam angle-selection helper are present; proxy transcoding, multicam synchronization/switching UI, nested sequences, compound clips, and roll/slip/slide trimming remain planned.
 - Durable project packages with relinkable media, autosave, recovery, and media cache.
 
 The current browser preview is a foundation, not a finished professional NLE. Advanced processing must be implemented and validated before being advertised as available.
