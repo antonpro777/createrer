@@ -18,7 +18,7 @@ CINEMORA is a desktop-first video-editing application. The repository remains **
 - Local project library backed by IndexedDB, including imported media blobs so source files remain available after reopening the project.
 - Audio waveform previews generated from decoded source audio.
 - Browser-based WebM export that composites active video/image/title layers, applies preview-grade filters and mixes clip audio in real time. This is an initial renderer, not an FFmpeg mastering pipeline.
-- Audio waveform display, source-aware left/right trimming, ripple delete, and eased keyframe interpolation including speed values.
+- Audio waveform display, source-aware left/right trimming, ripple delete, and editable keyframe navigation with per-keyframe easing (linear, ease-in, ease-out, ease-in-out). Keyframes cover transform, opacity, speed, and preview color parameters.
 
 ## Run in a browser
 
